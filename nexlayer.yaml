@@ -1,0 +1,18 @@
+application:
+  name: audiobookshelf
+  pods:
+  - name: app
+    image: ghcr.io/advplyr/audiobookshelf:latest
+    path: /
+    servicePorts:
+    - 80
+    volumes:
+    - name: audiobookshelf-config
+      mountPath: /config
+      size: 5Gi
+    - name: audiobookshelf-metadata
+      mountPath: /metadata
+      size: 5Gi
+    - name: audiobookshelf-audiobooks
+      mountPath: /audiobooks
+      size: 20Gi
